@@ -1,0 +1,73 @@
+{# 
+  Block: Role Support Matrix
+  --------------------------
+ #}
+
+<div {{ block.anchor ? ' id="' ~ block.anchor ~ '"' }} class="block-rsm {{ props.className }} -{{ props.type }}" {{ props.type == 'matrix' ? ' data-ds-matrix' : '' }}>
+
+	{% if props.type == 'matrix' %}
+		<!-- Matrix content goes here -->
+		<InnerBlocks class="block-rsm__intro" template="{{ props.template }}" />
+
+
+			<form class="block-rsm__form" data-ds-role-form>
+				<label for="rsm_role" class="block-rsm__label">Your Role</label>
+				<div class="block-rsm__input-wrapper">
+					<input class="block-rsm__input" list="rsm_roles" id="rsm_role" name="rsm_role" placeholder="Start typing your role..." data-ds-role-input/>
+					<datalist id="rsm_roles" data-ds-role-data>
+						{% for role in props.matrix_data.roles %}
+							<option data-ds-service-ids="{{ role.ids | join(',') }}">{{ role.name }}&nbsp;</option>
+						{% endfor %}
+					</datalist>
+					<button class="block-rsm__submit" data-ds-role-submit><span class="sr-only">Submit role</span>
+						<svg class="icon -search" width="22" height="22" viewBox="0 0 18 18" aria-hidden="true">
+							<use href="#icon-search"/>
+						</svg>
+					</button>
+				</div>
+			</form>
+
+				<div class="block-rsm__servicelist" data-ds-service-panel>
+					<strong class="block-rsm__summary">The following services are available<span data-ds-role-name></span>:</strong>
+					<ul class="block-rsm__list" role="list">
+						{% for category in props.matrix_data.categories %}
+							<li class="block-rsm__category">
+								<strong>{{ category.name }}</strong>
+								<ul class="block-rsm__services" role="list">
+									{% for service in props.matrix_data.services %}
+										{% if service.category == category.name %}
+											<li class="block-rsm__service">
+												<a href="{{ service.url }}" class="block-rsm__link -default" data-ds-service="{{ service.id }}" data-ds-service-active="true">
+													<span class="sr-only -active">Available: </span>
+													<span class="sr-only -inactive">Not Eligible: </span>
+													{{ service.title }}
+													<div class="block-rsm__icons">
+														<svg class="icon -tick" viewbox="0 0 22 22" width="22" height="22" aria-hidden="true">
+															<use href="#icon-tick" width="23" height="23" x="-1.5" y="-2"/>
+														</svg>
+														<svg class="icon -close" viewbox="0 0 22 22" width="22" height="22" aria-hidden="true">
+															<use href="#icon-close" width="15" height="15" x="4" y="4"/>
+														</svg>
+													</div>
+												</a>
+											</li>
+										{% endif %}
+									{% endfor %}
+								</ul>
+							</li>
+						{% endfor %}
+					</ul>
+				</div>
+
+	{% elseif props.type == 'service' and props.service_data %}
+		<!-- Service content goes here -->
+		<strong class="block-rsm__servicetext">{{ props.service_data.title }} is available to the following roles:</strong>
+		<ul class="block-rsm__serviceroles" role="list">
+			{% for role in props.service_data.roles %}
+					<li class="block-rsm__servicerole">{{ role }}</li>
+			{% endfor %}
+		</ul>
+
+	{% endif %}
+
+</div>

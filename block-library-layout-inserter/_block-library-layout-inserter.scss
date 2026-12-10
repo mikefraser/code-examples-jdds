@@ -1,0 +1,42 @@
+// Block: Library Layout Inserter
+@use 'tools' as *;
+
+// Only apply on frontend
+.wp-block-mys-block-library-layout-inserter:not(.wp-block) {
+	display: contents;
+
+	+ .block-container.-hasBg {
+		@include media-query(nav,'min') {
+			margin-top: 2rem;
+		}
+	}
+}
+
+// Editor Styles
+$editor: false !default;
+@if $editor == true {
+
+	.wp-block-mys-block-library-layout-inserter {
+		@include helperOutline;
+
+		&.block-editor-block-list__layout {
+			> *,
+			.acf-block-preview > * {
+				margin: 1em auto;
+			}
+
+			> *:first-child,
+			> *:first-child .acf-block-preview > *:first-child {
+				margin-top: 0 !important;
+			}
+			> *:nth-last-child(2) {
+				margin-bottom: 0 !important;
+			}
+			> .block-list-appender {
+				margin: 0;
+				right: 50%;
+				transform: translate(100%, 150%);
+			}
+		}
+	}
+}

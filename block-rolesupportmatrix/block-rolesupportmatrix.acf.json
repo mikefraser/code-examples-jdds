@@ -1,0 +1,86 @@
+{
+	"key": "group_69aea4ede6758",
+	"title": "Block: Role & Service Matrix",
+	"fields": [
+		{
+			"key": "field_69aea4ee93be6",
+			"label": "Display type",
+			"name": "display_type",
+			"aria-label": "",
+			"type": "radio",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"matrix": "Interactive service list",
+				"service": "Single service with list of applicable roles"
+			},
+			"default_value": "matrix",
+			"return_format": "value",
+			"allow_null": 0,
+			"other_choice": 0,
+			"allow_in_bindings": 0,
+			"layout": "vertical",
+			"save_other_choice": 0
+		},
+		{
+			"key": "field_69aea58a93be7",
+			"label": "Select service",
+			"name": "select_service",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": [
+				[
+					{
+						"field": "field_69aea4ee93be6",
+						"operator": "==",
+						"value": "service"
+					}
+				]
+			],
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"choices": [],
+			"default_value": false,
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 0,
+			"allow_in_bindings": 0,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": "",
+			"create_options": 0,
+			"save_options": 0
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "block",
+				"operator": "==",
+				"value": "acf\/block-rolesupportmatrix"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"display_title": "",
+	"modified": 1773054593
+}

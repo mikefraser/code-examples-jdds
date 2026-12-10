@@ -1,0 +1,223 @@
+// Block: Role / Support matrix
+
+@use 'tools';
+@use 'type';
+$editor: false !default;
+
+.block-rsm {
+  --block-width: #{tools.dims('fullWidth')};
+
+	&.-matrix {
+		--vertical-margin: var(--vert-block-spacing);
+	}
+	&.-service {
+		--vertical-margin: var(--horz-block-spacing);
+	}
+
+	&__form {
+		min-inline-size: Min(300px, 80svi);
+	}
+	&__label {
+		@include tools.font('main', 'regular', 'weight');
+		display: block;
+		padding-inline-start: 1em;
+		padding-block-end: 0.25em;
+		font-weight: normal !important;
+		text-transform: uppercase;
+		color: var(--col-text);
+	}
+	&__input-wrapper {
+		inline-size: 100%;
+		display: flex;
+		align-items: stretch;
+		justify-content: flex-end;
+		gap: 6px;
+		background-color: var(--col-white);
+		border: 2px solid var(--col-purple);
+		box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25) inset;
+		border-radius: 300rem;
+		transition: var(--std-transition);
+
+		&:hover,
+		&:focus-within {
+			border-color: var(--col-teal);
+		}
+	}
+	&__input,
+	&__submit {
+		@include tools.outline;
+		--outline-offset: -3px;
+		--outline-color: var(--col-teal);
+		transition: var( --std-transition); 
+		background-color: transparent;
+		border: none;
+		color: var(--col-blue-cos);
+	}
+	&__input {
+		flex-grow: 1;
+		min-inline-size: 0;
+		padding: #{tools.pxr(7.5)} #{tools.pxr(6)} #{tools.pxr(7.5)} #{tools.pxr(16)};
+		border-radius: 300rem 0 0 300rem;
+
+		&::placeholder {
+			color: var(--col-grey);
+			font-style: italic;
+		}
+	}
+	&__submit {
+		padding: 0.5rem 0.5rem 0.5rem 1rem;
+		border-radius: 0 300rem 300rem 0;
+		cursor: pointer;
+
+		svg {
+			width: 1rem;
+			height: 1rem;
+			transform: translate(-15%, 10%);
+		}
+	}
+
+	&__summary {
+		display: block;
+		margin-block-start: 1em;
+		color: var(--col-button-text);
+		text-align: center;
+		font-style: italic;
+	}
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem #{tools.scaleLimited(16, 27)};
+		align-items: flex-start;
+		margin: var(--horz-block-spacing) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	&__category {
+		flex-grow: 1;
+		flex-basis: #{tools.pxr(250)};
+
+		> strong {
+			display: block;
+			font-weight: normal;
+			text-transform: uppercase;
+			margin-inline-start: 1rem;
+			margin-block-end: 0.5rem;
+		}
+	}
+	&__services {
+		padding: 0;
+		list-style: none;
+		li + li {
+			margin-block-start: 0.5rem;
+		}
+	}
+
+	& &__link {
+		--outline-offset: -3px;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		padding: #{tools.pxe(10)} #{tools.pxe(19)};
+		border-radius: 300rem;
+		color: var(--col-blue-cos);
+		text-decoration: none;
+		font-weight: 600;
+		background-color: var(--col-service-bg);
+		transition: var(--std-transition);
+		
+		svg {
+			display: block;
+			grid-area: 1 / 1 / -1 / -1;
+			color: var(--col-service-icon);
+		}
+		
+
+		&:hover {
+			background-color: var(--col-service-bg-hover);
+			svg {
+				color: var(--col-service-icon-hover);
+			}
+		}
+
+		&.-default {
+			--col-service-bg: #f0f0f0;
+			--col-service-bg-hover: #d7d7d7;
+			.-inactive, 
+			.-active,
+			.icon {
+				display: none;
+			}
+		}
+		&.-active {
+			--col-service-bg: #e8f9fa;
+			--col-service-bg-hover: #7ee0e6;
+			--col-service-icon: var(--col-teal);
+			--col-service-icon-hover: var(--col-blue-cos);
+			.-inactive {
+				display: none;
+			}
+			.-close {
+				opacity: 0;
+			}
+		}
+		&.-inactive {
+			--col-service-bg: #f7f5fa;
+			--col-service-bg-hover: #e9e1f2;
+			--col-service-icon: var(--col-purple);
+			--col-service-icon-hover: var(--col-blue-cos);
+			.-active {
+				display: none;
+			}
+			.-tick {
+				opacity: 0;
+			}
+		}
+	}
+	&__icons {
+		display: grid;
+	}
+
+
+	// Service version specific styles
+	
+	&__servicetext {
+		font-weight: bold;
+		color: var(--col-button-text);
+	}
+	&__serviceroles {
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+		margin: 0;
+		padding: 0;
+		margin-block-start: 1rem;
+		list-style: none;
+
+		li {
+			padding: #{tools.pxe(8)} #{tools.pxe(16)};
+			border-radius: 300rem;
+			background-color: #e8f9fa;
+			font-size: var(--small-size);
+			color: var(--col-blue-cos);
+		}
+	}
+}
+
+
+
+// Editor styles
+@if $editor == true {
+	// .wp-block-acf-block-section {
+	// 	float: none !important;
+	// 	margin-inline: 0 !important;
+	// 	background-color: transparent !important;
+	// 	&.acf-block-preview::before {
+	// 		--col: var(--wp--preset--color--black);
+	// 	}
+
+	// 	.block-section {
+	// 		padding-block-start: 0 !important;
+	// 	}
+	// }
+}

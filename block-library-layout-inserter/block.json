@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "mys/block-library-layout-inserter",
+	"version": "0.1.0",
+	"title": "Block Library Layout Inserter",
+	"category": "widgets",
+	"icon": "portfolio",
+	"description": "Provides starting structure depending upon content type.",
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js"
+}

@@ -1,0 +1,311 @@
+{
+	"key": "group_69adb896c55db",
+	"title": "Roles \/ Services Settings",
+	"fields": [
+		{
+			"key": "field_69adb896fb56e",
+			"label": "Roles",
+			"name": "roles",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"allow_in_bindings": 0,
+			"rows": "",
+			"placeholder": "",
+			"new_lines": ""
+		},
+		{
+			"key": "field_69add6de50ca6",
+			"label": "Service Categories",
+			"name": "service_categories",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"allow_in_bindings": 0,
+			"rows": 4,
+			"placeholder": "",
+			"new_lines": ""
+		},
+		{
+			"key": "field_69ae92eb50ca7",
+			"label": "Services",
+			"name": "rs_services",
+			"aria-label": "",
+			"type": "repeater",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"layout": "block",
+			"pagination": 0,
+			"min": 0,
+			"max": 0,
+			"collapsed": "field_69aea38cd7560",
+			"button_label": "Add Service",
+			"rows_per_page": 20,
+			"sub_fields": [
+				{
+					"key": "field_69aea38cd7560",
+					"label": "Admin Label",
+					"name": "admin_label",
+					"aria-label": "",
+					"type": "text",
+					"instructions": "For easier navigation of this list when services are collapsed. Not used on site frontend",
+					"required": 1,
+					"conditional_logic": 0,
+					"wrapper": {
+						"width": "50",
+						"class": "",
+						"id": ""
+					},
+					"default_value": "",
+					"maxlength": "",
+					"allow_in_bindings": 0,
+					"placeholder": "",
+					"prepend": "",
+					"append": "",
+					"parent_repeater": "field_69ae92eb50ca7"
+				},
+				{
+					"key": "field_69ae930c50ca8",
+					"label": "Type",
+					"name": "type",
+					"aria-label": "",
+					"type": "radio",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": 0,
+					"wrapper": {
+						"width": "50",
+						"class": "",
+						"id": ""
+					},
+					"choices": {
+						"internal": "Internal link to site content",
+						"external": "Link to external webpage"
+					},
+					"default_value": "internal",
+					"return_format": "value",
+					"allow_null": 0,
+					"other_choice": 0,
+					"allow_in_bindings": 0,
+					"layout": "vertical",
+					"save_other_choice": 0,
+					"parent_repeater": "field_69ae92eb50ca7"
+				},
+				{
+					"key": "field_69ae97c650ca9",
+					"label": "Link to content",
+					"name": "content_id",
+					"aria-label": "",
+					"type": "post_object",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": [
+						[
+							{
+								"field": "field_69ae930c50ca8",
+								"operator": "==",
+								"value": "internal"
+							}
+						]
+					],
+					"wrapper": {
+						"width": "50",
+						"class": "",
+						"id": ""
+					},
+					"post_type": [
+						"page"
+					],
+					"post_status": "",
+					"taxonomy": "",
+					"return_format": "id",
+					"multiple": 0,
+					"allow_null": 0,
+					"allow_in_bindings": 0,
+					"bidirectional": 0,
+					"ui": 1,
+					"bidirectional_target": [],
+					"parent_repeater": "field_69ae92eb50ca7"
+				},
+				{
+					"key": "field_69ae985350caa",
+					"label": "Alternate title",
+					"name": "alternate_title",
+					"aria-label": "",
+					"type": "text",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": [
+						[
+							{
+								"field": "field_69ae930c50ca8",
+								"operator": "==",
+								"value": "internal"
+							}
+						]
+					],
+					"wrapper": {
+						"width": "50",
+						"class": "",
+						"id": ""
+					},
+					"default_value": "",
+					"maxlength": "",
+					"allow_in_bindings": 0,
+					"placeholder": "",
+					"prepend": "",
+					"append": "",
+					"parent_repeater": "field_69ae92eb50ca7"
+				},
+				{
+					"key": "field_69ae989450cab",
+					"label": "Link to content",
+					"name": "content_link",
+					"aria-label": "",
+					"type": "link",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": [
+						[
+							{
+								"field": "field_69ae930c50ca8",
+								"operator": "==",
+								"value": "external"
+							}
+						]
+					],
+					"wrapper": {
+						"width": "",
+						"class": "",
+						"id": ""
+					},
+					"return_format": "array",
+					"allow_in_bindings": 0,
+					"parent_repeater": "field_69ae92eb50ca7"
+				},
+				{
+					"key": "field_69ae98d150cac",
+					"label": "Eligible roles",
+					"name": "eligible_roles",
+					"aria-label": "",
+					"type": "checkbox",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": 0,
+					"wrapper": {
+						"width": "50",
+						"class": "",
+						"id": ""
+					},
+					"choices": {
+						"FTWS Parish Minister": "FTWS Parish Minister",
+						"FTWS Parish Minister (FFY)": "FTWS Parish Minister (FFY)",
+						"MDS Associate Minister": "MDS Associate Minister",
+						"OLM": "OLM",
+						"OLM (FFY)": "OLM (FFY)",
+						"Readers": "Readers",
+						"MDS": "MDS",
+						"Deacons – MDS": "Deacons – MDS",
+						"Deacons – non-MDS": "Deacons – non-MDS",
+						"Pioneer Minister": "Pioneer Minister",
+						"Interim Minister": "Interim Minister",
+						"Transition Minister": "Transition Minister",
+						"Chaplain – Forces CoS Ordained": "Chaplain – Forces CoS Ordained",
+						"Chaplain – NHS CoS Ordained": "Chaplain – NHS CoS Ordained",
+						"Chaplain – Workplace CoS Ordained": "Chaplain – Workplace CoS Ordained",
+						"Chaplain – University CoS Ordained": "Chaplain – University CoS Ordained",
+						"Chaplain – Prison CofS Ordained": "Chaplain – Prison CofS Ordained",
+						"Admissions Minister (5+ yrs in ministry)": "Admissions Minister (5+ yrs in ministry)",
+						"Admissions Minister (5< yrs in ministry)": "Admissions Minister (5< yrs in ministry)",
+						"IME Candidates": "IME Candidates",
+						"IME Probationers": "IME Probationers",
+						"IME Readers": "IME Readers",
+						"IME OLM": "IME OLM",
+						"IME Deacons": "IME Deacons"
+					},
+					"default_value": [],
+					"return_format": "value",
+					"allow_custom": 0,
+					"allow_in_bindings": 0,
+					"layout": "vertical",
+					"toggle": 0,
+					"save_custom": 0,
+					"custom_choice_button_text": "Add new choice",
+					"parent_repeater": "field_69ae92eb50ca7"
+				},
+				{
+					"key": "field_69ae991750cad",
+					"label": "Service category",
+					"name": "service_category",
+					"aria-label": "",
+					"type": "radio",
+					"instructions": "",
+					"required": 0,
+					"conditional_logic": 0,
+					"wrapper": {
+						"width": "50",
+						"class": "",
+						"id": ""
+					},
+					"choices": {
+						"Funding & Development": "Funding & Development",
+						"Support": "Support",
+						"Leave": "Leave"
+					},
+					"default_value": "",
+					"return_format": "value",
+					"allow_null": 0,
+					"other_choice": 0,
+					"allow_in_bindings": 0,
+					"layout": "vertical",
+					"save_other_choice": 0,
+					"parent_repeater": "field_69ae92eb50ca7"
+				}
+			]
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "options_page",
+				"operator": "==",
+				"value": "role-service-matrix"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "seamless",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"display_title": "",
+	"modified": 1773052890
+}

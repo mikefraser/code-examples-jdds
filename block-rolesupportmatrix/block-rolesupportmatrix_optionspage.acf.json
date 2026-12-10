@@ -1,0 +1,26 @@
+{
+	"key": "ui_options_page_69adb8be1b575",
+	"title": "Role \/ Service Matrix",
+	"active": true,
+	"menu_order": 0,
+	"page_title": "Role \/ Service Matrix",
+	"menu_slug": "role-service-matrix",
+	"parent_slug": "none",
+	"advanced_configuration": 1,
+	"icon_url": "",
+	"menu_title": "Roles \/ Services",
+	"position": 72,
+	"redirect": 0,
+	"description": "",
+	"menu_icon": {
+		"type": "dashicons",
+		"value": "dashicons-forms"
+	},
+	"update_button": "Update",
+	"updated_message": "Options Updated",
+	"capability": "edit_posts",
+	"data_storage": "options",
+	"post_id": "",
+	"autoload": 0,
+	"modified": 1772993045
+}
